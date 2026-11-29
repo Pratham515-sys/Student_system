@@ -1,0 +1,4 @@
+<% content_for :title, "Edit note" %>
+<section class="page-heading"><div><p class="eyebrow">NOTES</p><h1>Edit note</h1></div></section>
+<%= render "form", note: @note %>
+<p><%= link_to "Back to note", @note, class: "text-link" %> · <%= link_to "All notes", notes_path, class: "text-link" %></p>

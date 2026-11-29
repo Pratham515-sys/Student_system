@@ -1,0 +1,8 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, @student.name %>
+<article class="student-profile">
+  <p class="eyebrow">STUDENT PROFILE</p><div class="profile-heading"><div><h1><%= @student.name %></h1><p class="muted"><%= @student.course %> · <%= @student.roll_no %></p></div><span class="status-badge status-<%= @student.status %>"><%= @student.status.humanize %></span></div>
+  <div class="profile-details"><div><span>Roll number</span><strong><%= @student.roll_no %></strong></div><div><span>Course</span><strong><%= @student.course %></strong></div><div><span>Age</span><strong><%= @student.age.presence || "Not provided" %></strong></div><div><span>Email</span><strong><%= @student.email.presence || "Not provided" %></strong></div><div><span>Phone</span><strong><%= @student.phone.presence || "Not provided" %></strong></div><div><span>Added</span><strong><%= l(@student.created_at.to_date, format: :long) %></strong></div></div>
+</article>
+<div class="actions"><%= link_to "Edit student", edit_student_path(@student), class: "button" %><%= button_to "Delete student", @student, method: :delete, class: "button danger", form: { data: { turbo_confirm: "Delete this student record?" } } %><%= link_to "All students", students_path, class: "text-link" %></div>

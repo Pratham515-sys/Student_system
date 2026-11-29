@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  roll_no: STU-001
+  name: Alex Morgan
+  age: 1
+  course: Computer Science
+  email: alex@example.com
+  status: active
+
+two:
+  roll_no: STU-002
+  name: Jamie Lee
+  age: 1
+  course: Business
+  email: jamie@example.com
+  status: inactive

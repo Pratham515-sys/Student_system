@@ -1,0 +1,12 @@
+<% content_for :title, "Editing student" %>
+
+<section class="page-heading"><div><p class="eyebrow">DIRECTORY</p><h1>Edit student</h1></div></section>
+
+<%= render "form", student: @student %>
+
+<br>
+
+<div>
+  <%= link_to "View profile", @student, class: "text-link" %> ·
+  <%= link_to "Back to students", students_path, class: "text-link" %>
+</div>

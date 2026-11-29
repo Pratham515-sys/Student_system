@@ -1,0 +1,33 @@
+<% content_for :title, "Student dashboard" %>
+<p style="color: green"><%= notice %></p>
+<section class="page-heading">
+  <div><p class="eyebrow">CAMPUS OVERVIEW</p><h1>Student directory</h1><p class="muted">Manage student records, contact details, and enrollment status.</p></div>
+  <%= link_to "Add student", new_student_path, class: "button" %>
+</section>
+<section class="stats-grid" aria-label="Student summary">
+  <div class="stat-card"><span>Total students</span><strong><%= @student_count %></strong></div>
+  <div class="stat-card"><span>Active students</span><strong><%= @active_count %></strong></div>
+  <div class="stat-card"><span>Courses represented</span><strong><%= @course_count %></strong></div>
+</section>
+<section class="directory-panel">
+  <div class="directory-heading"><div><h2>All students</h2><p class="muted"><%= pluralize(@total_count, "record") %> found</p></div><%= link_to "Export CSV", export_students_path, class: "button secondary" %></div>
+  <%= form_with url: students_path, method: :get, class: "filters", role: "search" do |form| %>
+    <%= form.label :q, "Search students", class: "visually-hidden" %><%= form.search_field :q, value: @query, placeholder: "Search name, roll number, course, or email…" %>
+    <%= form.label :status, "Status", class: "visually-hidden" %><%= form.select :status, [["All statuses", ""], ["Active", "active"], ["Inactive", "inactive"], ["Graduated", "graduated"]], selected: @status %>
+    <%= form.submit "Filter", class: "button" %>
+  <% end %>
+  <% if @students.any? %>
+    <div class="table-wrap"><table><thead><tr><th>Student</th><th>Roll number</th><th>Course</th><th>Contact</th><th>Status</th><th></th></tr></thead><tbody>
+      <% @students.each do |student| %><tr><td><strong><%= link_to student.name, student, class: "student-name" %></strong><small><%= student.age.present? ? "Age #{student.age}" : "Age not provided" %></small></td><td><%= student.roll_no %></td><td><%= student.course %></td><td><%= student.email.presence || student.phone.presence || "—" %></td><td><span class="status-badge status-<%= student.status %>"><%= student.status.humanize %></span></td><td><%= link_to "View", student, class: "text-link" %></td></tr><% end %>
+    </tbody></table></div>
+  <% else %>
+    <div class="empty-state"><h2>No matching students</h2><p>Try another search, clear the filters, or add a student record.</p><%= link_to "Clear filters", students_path, class: "text-link" %></div>
+  <% end %>
+  <% if @total_count > @per_page %>
+    <nav class="pagination" aria-label="Student pages">
+      <% if @page > 1 %><%= link_to "← Previous", students_path(q: @query, status: @status, page: @page - 1), class: "button secondary" %><% end %>
+      <span>Page <%= @page %> of <%= (@total_count.to_f / @per_page).ceil %></span>
+      <% if @page * @per_page < @total_count %><%= link_to "Next →", students_path(q: @query, status: @status, page: @page + 1), class: "button secondary" %><% end %>
+    </nav>
+  <% end %>
+</section>

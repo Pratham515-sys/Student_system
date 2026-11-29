@@ -1,0 +1,24 @@
+<%= form_with(model: student) do |form| %>
+  <% if student.errors.any? %>
+    <div class="error-box">
+      <h2><%= pluralize(student.errors.count, "error") %> prohibited this student from being saved:</h2>
+
+      <ul>
+        <% student.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-grid">
+    <div class="field"><%= form.label :roll_no, "Roll number" %><%= form.text_field :roll_no, required: true, placeholder: "e.g. CS-2026-014" %></div>
+    <div class="field"><%= form.label :name %><%= form.text_field :name, required: true, placeholder: "Student full name" %></div>
+    <div class="field"><%= form.label :age %><%= form.number_field :age, min: 1, max: 120 %></div>
+    <div class="field"><%= form.label :course %><%= form.text_field :course, required: true, placeholder: "e.g. Computer Science" %></div>
+    <div class="field"><%= form.label :email %><%= form.email_field :email, placeholder: "student@example.com" %></div>
+    <div class="field"><%= form.label :phone %><%= form.telephone_field :phone, placeholder: "+1 555 0100" %></div>
+    <div class="field"><%= form.label :status %><%= form.select :status, [["Active", "active"], ["Inactive", "inactive"], ["Graduated", "graduated"]] %></div>
+  </div>
+  <%= form.submit class: "button" %>
+<% end %>

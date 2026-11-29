@@ -1,0 +1,20 @@
+<% content_for :title, "Notes" %>
+
+<section class="page-heading">
+  <div><p class="eyebrow">STUDENT SYSTEM</p><h1>Notes</h1><p class="muted">Keep useful class notes in one place.</p></div>
+  <%= link_to "New note", new_note_path, class: "button" %>
+</section>
+
+<% if @notes.any? %>
+  <div class="card-grid">
+    <% @notes.each do |note| %>
+      <article class="card">
+        <h2><%= link_to note.title, note %></h2>
+        <p class="muted"><%= truncate(note.content, length: 180) %></p>
+        <%= link_to "Read note →", note, class: "text-link" %>
+      </article>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state"><h2>No notes yet</h2><p>Create a note to keep track of important information.</p><%= link_to "Create your first note", new_note_path, class: "button" %></div>
+<% end %>
